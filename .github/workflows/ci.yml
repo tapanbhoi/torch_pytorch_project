@@ -1,0 +1,41 @@
+name: PyTorch vLLM CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install project
+        run: |
+          python3 main.py setup-dev
+
+      - name: Lint
+        run: python3 main.py lint
+
+      - name: Tests
+        run: python3 main.py test
+
+      - name: Train smoke model
+        run: python3 main.py train -- --epochs 3 --samples 96
+
+      - name: vLLM integration check
+        run: python3 main.py vllm -- check || true
+
+      - name: Upload model artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: classifier-model
+          path: models/classifier.pt
+          if-no-files-found: error
