@@ -99,8 +99,15 @@ reports/allure-results/
 ```
 
 Jenkins publishes JUnit results to the **Tests** tab and archives `reports/**`.
-If the Jenkins Allure plugin is installed, the Jenkinsfile also publishes the
-Allure report from `reports/allure-results`.
+The Jenkinsfile also generates an Allure HTML report:
+
+```text
+reports/allure-report/index.html
+```
+
+Jenkins publishes this as **Allure Report** when the HTML Publisher plugin is
+available. The pipeline uses `npx allure-commandline`, so it does not depend on
+global Jenkins Allure Tool configuration.
 
 Real vLLM serving should be run on a supported Python 3.10+ vLLM runtime.
 

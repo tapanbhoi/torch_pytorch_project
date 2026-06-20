@@ -30,6 +30,18 @@ pipeline {
             }
         }
 
+        stage('Generate Allure Report') {
+            steps {
+                sh '''
+                    export JAVA_HOME=/opt/homebrew/opt/openjdk@21
+                    export PATH="${JAVA_HOME}/bin:${PATH}"
+                    test -d reports/allure-results
+                    npx --yes allure-commandline generate reports/allure-results --clean -o reports/allure-report
+                    test -f reports/allure-report/index.html
+                '''
+            }
+        }
+
         stage('Train Smoke Model') {
             steps {
                 sh 'python3 main.py train -- --epochs 3 --samples 96'
@@ -49,13 +61,16 @@ pipeline {
             archiveArtifacts allowEmptyArchive: true, artifacts: 'models/*.pt,reports/**'
             script {
                 try {
-                    allure([
-                        includeProperties: false,
-                        jdk: '',
-                        results: [[path: 'reports/allure-results']]
+                    publishHTML([
+                        allowMissing: true,
+                        alwaysLinkToLastBuild: true,
+                        keepAll: true,
+                        reportDir: 'reports/allure-report',
+                        reportFiles: 'index.html',
+                        reportName: 'Allure Report'
                     ])
                 } catch (err) {
-                    echo "Allure plugin is not available or publishing failed: ${err}"
+                    echo "HTML Publisher plugin is not available or publishing failed: ${err}"
                 }
             }
         }
