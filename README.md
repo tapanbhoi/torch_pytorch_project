@@ -28,7 +28,6 @@ torch_pytorch_project/
 ├── tests/
 ├── models/
 ├── reports/
-├── .github/workflows/ci.yml
 ├── Jenkinsfile
 ├── main.py
 ├── pyproject.toml
@@ -86,9 +85,8 @@ ideally Linux with a supported GPU or another supported vLLM platform.
 
 ## Pipeline
 
-The project includes:
+The project uses Jenkins for CI:
 
-- GitHub Actions workflow: `.github/workflows/ci.yml`
 - Jenkins pipeline: `Jenkinsfile`
 - Local Jenkins multibranch installer: `scripts/install_local_jenkins_multibranch.py`
 
