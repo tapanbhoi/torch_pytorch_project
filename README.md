@@ -105,9 +105,10 @@ The Jenkinsfile also generates an Allure HTML report:
 reports/allure-report/index.html
 ```
 
-Jenkins publishes this as **Allure Report** when the HTML Publisher plugin is
-available. The pipeline uses `npx allure-commandline`, so it does not depend on
-global Jenkins Allure Tool configuration.
+Jenkins archives the generated report under `reports/allure-report/`, so
+`index.html` is available from the build artifacts. The pipeline uses
+`npx allure-commandline`, so it does not depend on global Jenkins Allure Tool
+configuration.
 
 Real vLLM serving should be run on a supported Python 3.10+ vLLM runtime.
 

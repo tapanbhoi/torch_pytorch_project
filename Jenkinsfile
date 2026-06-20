@@ -34,7 +34,8 @@ pipeline {
             steps {
                 sh '''
                     export JAVA_HOME=/opt/homebrew/opt/openjdk@21
-                    export PATH="${JAVA_HOME}/bin:${PATH}"
+                    export PATH="${JAVA_HOME}/bin:/opt/homebrew/bin:/usr/local/bin:${PATH}"
+                    export NPM_CONFIG_CACHE="${WORKSPACE}/.npm-cache"
                     test -d reports/allure-results
                     npx --yes allure-commandline generate reports/allure-results --clean -o reports/allure-report
                     test -f reports/allure-report/index.html
@@ -59,20 +60,6 @@ pipeline {
         always {
             junit allowEmptyResults: true, testResults: 'reports/junit/*.xml'
             archiveArtifacts allowEmptyArchive: true, artifacts: 'models/*.pt,reports/**'
-            script {
-                try {
-                    publishHTML([
-                        allowMissing: true,
-                        alwaysLinkToLastBuild: true,
-                        keepAll: true,
-                        reportDir: 'reports/allure-report',
-                        reportFiles: 'index.html',
-                        reportName: 'Allure Report'
-                    ])
-                } catch (err) {
-                    echo "HTML Publisher plugin is not available or publishing failed: ${err}"
-                }
-            }
         }
     }
 }
