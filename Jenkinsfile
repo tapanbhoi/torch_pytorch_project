@@ -45,7 +45,19 @@ pipeline {
 
     post {
         always {
+            junit allowEmptyResults: true, testResults: 'reports/junit/*.xml'
             archiveArtifacts allowEmptyArchive: true, artifacts: 'models/*.pt,reports/**'
+            script {
+                try {
+                    allure([
+                        includeProperties: false,
+                        jdk: '',
+                        results: [[path: 'reports/allure-results']]
+                    ])
+                } catch (err) {
+                    echo "Allure plugin is not available or publishing failed: ${err}"
+                }
+            }
         }
     }
 }

@@ -39,3 +39,11 @@ jobs:
           name: classifier-model
           path: models/classifier.pt
           if-no-files-found: error
+
+      - name: Upload test and Allure reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: reports/
+          if-no-files-found: warn

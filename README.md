@@ -93,8 +93,18 @@ The project includes:
 - Local Jenkins multibranch installer: `scripts/install_local_jenkins_multibranch.py`
 
 The pipeline runs lint, tests, a short training smoke run, and a non-blocking
-vLLM availability check. Real vLLM serving should be run on a supported
-Python 3.10+ vLLM runtime.
+vLLM availability check. Test execution writes JUnit and Allure raw results:
+
+```text
+reports/junit/pytest-results.xml
+reports/allure-results/
+```
+
+Jenkins publishes JUnit results to the **Tests** tab and archives `reports/**`.
+If the Jenkins Allure plugin is installed, the Jenkinsfile also publishes the
+Allure report from `reports/allure-results`.
+
+Real vLLM serving should be run on a supported Python 3.10+ vLLM runtime.
 
 Install the local Jenkins multibranch job:
 

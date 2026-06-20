@@ -50,7 +50,11 @@ def test(args: list[str]) -> int:
     result = ensure_venv()
     if result != 0:
         return result
-    return run([str(PYTHON), "-m", "pytest", *args])
+    report_args = [
+        "--junitxml=reports/junit/pytest-results.xml",
+        "--alluredir=reports/allure-results",
+    ]
+    return run([str(PYTHON), "-m", "pytest", *report_args, *args])
 
 
 def lint() -> int:
