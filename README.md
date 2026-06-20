@@ -90,10 +90,17 @@ The project includes:
 
 - GitHub Actions workflow: `.github/workflows/ci.yml`
 - Jenkins pipeline: `Jenkinsfile`
+- Local Jenkins multibranch installer: `scripts/install_local_jenkins_multibranch.py`
 
 The pipeline runs lint, tests, a short training smoke run, and a non-blocking
 vLLM availability check. Real vLLM serving should be run on a supported
 Python 3.10+ vLLM runtime.
+
+Install the local Jenkins multibranch job:
+
+```bash
+python3 scripts/install_local_jenkins_multibranch.py --force
+```
 
 ## Notes
 
